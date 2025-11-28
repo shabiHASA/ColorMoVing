@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ColorMoVing.co.Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .nav-content a {
+            color: #1e3c72;
+            text-decoration: none;
+            padding: 1rem 0;
+            white-space: nowrap;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-content a:hover {
+            color: #2a5298;
+            border-bottom-color: #2a5298;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 5px solid #2a5298;
+        }
+
+        .section-header h2 {
+            color: #1e3c72;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-color {
+            width: 100%;
+            height: 120px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-code {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-spec {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item p {
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>ColorMoVing</h1>
+            <p class="tagline">전문 물감 원료 공급 | 고품질 안료 및 색소 전문 기업</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#organic-pigments">유기 안료</a>
+            <a href="#inorganic-pigments">무기 안료</a>
+            <a href="#natural-dyes">천연 염료</a>
+            <a href="#synthetic-dyes">합성 염료</a>
+            <a href="#specialty-materials">특수 원료</a>
+            <a href="#contact">연락처</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 유기 안료 섹션 -->
+        <section id="organic-pigments" class="section">
+            <div class="section-header">
+                <h2>유기 안료 (Organic Pigments)</h2>
+                <p class="section-description">화학 합성으로 제조된 고순도 유기 안료 라인업</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);"></div>
+                    <div class="product-name">피그먼트 레드 254</div>
+                    <div class="product-code">Code: OP-R254</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.1μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #DC143C 0%, #B01030 100%);"></div>
+                    <div class="product-name">피그먼트 레드 122</div>
+                    <div class="product-code">Code: OP-R122</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.15μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF6B35 0%, #E55A2E 100%);"></div>
+                    <div class="product-name">피그먼트 오렌지 73</div>
+                    <div class="product-code">Code: OP-O73</div>
+                    <div class="product-spec">순도: 96% | 입자크기: 0.12μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 0%, #E5C100 100%);"></div>
+                    <div class="product-name">피그먼트 옐로우 74</div>
+                    <div class="product-code">Code: OP-Y74</div>
+                    <div class="product-spec">순도: 99% | 입자크기: 0.08μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFEB3B 0%, #E5D435 100%);"></div>
+                    <div class="product-name">피그먼트 옐로우 138</div>
+                    <div class="product-code">Code: OP-Y138</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.11μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #32CD32 0%, #2BB02B 100%);"></div>
+                    <div class="product-name">피그먼트 그린 7</div>
+                    <div class="product-code">Code: OP-G7</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.13μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00CED1 0%, #00B5B8 100%);"></div>
+                    <div class="product-name">피그먼트 블루 15:3</div>
+                    <div class="product-code">Code: OP-B15:3</div>
+                    <div class="product-spec">순도: 99% | 입자크기: 0.09μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #1E90FF 0%, #1A7FE5 100%);"></div>
+                    <div class="product-name">피그먼트 블루 15:4</div>
+                    <div class="product-code">Code: OP-B15:4</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.10μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8B00FF 0%, #7500E5 100%);"></div>
+                    <div class="product-name">피그먼트 바이올렛 23</div>
+                    <div class="product-code">Code: OP-V23</div>
+                    <div class="product-spec">순도: 96% | 입자크기: 0.14μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF1493 0%, #E5127F 100%);"></div>
+                    <div class="product-name">피그먼트 레드 170</div>
+                    <div class="product-code">Code: OP-R170</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.12μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF4500 0%, #E53E00 100%);"></div>
+                    <div class="product-name">피그먼트 오렌지 64</div>
+                    <div class="product-code">Code: OP-O64</div>
+                    <div class="product-spec">순도: 95% | 입자크기: 0.16μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFA500 0%, #E59400 100%);"></div>
+                    <div class="product-name">피그먼트 옐로우 139</div>
+                    <div class="product-code">Code: OP-Y139</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.11μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #9ACD32 0%, #88B82C 100%);"></div>
+                    <div class="product-name">피그먼트 그린 36</div>
+                    <div class="product-code">Code: OP-G36</div>
+                    <div class="product-spec">순도: 96% | 입자크기: 0.13μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #20B2AA 0%, #1C9C94 100%);"></div>
+                    <div class="product-name">피그먼트 블루 16</div>
+                    <div class="product-code">Code: OP-B16</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.12μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #4169E1 0%, #395BC9 100%);"></div>
+                    <div class="product-name">피그먼트 블루 60</div>
+                    <div class="product-code">Code: OP-B60</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.10μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #9370DB 0%, #7F5FC4 100%);"></div>
+                    <div class="product-name">피그먼트 바이올렛 19</div>
+                    <div class="product-code">Code: OP-V19</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.11μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #C71585 0%, #AD1273 100%);"></div>
+                    <div class="product-name">피그먼트 레드 202</div>
+                    <div class="product-code">Code: OP-R202</div>
+                    <div class="product-spec">순도: 96% | 입자크기: 0.14μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF69B4 0%, #E55E9F 100%);"></div>
+                    <div class="product-name">피그먼트 레드 185</div>
+                    <div class="product-code">Code: OP-R185</div>
+                    <div class="product-spec">순도: 95% | 입자크기: 0.15μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFB6C1 0%, #E5A3AD 100%);"></div>
+                    <div class="product-name">피그먼트 레드 177</div>
+                    <div class="product-code">Code: OP-R177</div>
+                    <div class="product-spec">순도: 98% | 입자크기: 0.09μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #800080 0%, #6B006B 100%);"></div>
+                    <div class="product-name">피그먼트 바이올렛 3</div>
+                    <div class="product-code">Code: OP-V3</div>
+                    <div class="product-spec">순도: 97% | 입자크기: 0.12μm</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 무기 안료 섹션 -->
+        <section id="inorganic-pigments" class="section">
+            <div class="section-header">
+                <h2>무기 안료 (Inorganic Pigments)</h2>
+                <div class="section-description">내구성과 내광성이 우수한 무기계 안료 제품군</div>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #B22222 0%, #991E1E 100%);"></div>
+                    <div class="product-name">산화철 레드</div>
+                    <div class="product-code">Code: IP-R110</div>
+                    <div class="product-spec">Fe2O3 함량: 96% | 입자크기: 0.5μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #DAA520 0%, #C19420 100%);"></div>
+                    <div class="product-name">산화철 옐로우</div>
+                    <div class="product-code">Code: IP-Y42</div>
+                    <div class="product-spec">FeOOH 함량: 85% | 입자크기: 0.3μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #2F4F4F 0%, #273E3E 100%);"></div>
+                    <div class="product-name">산화철 블랙</div>
+                    <div class="product-code">Code: IP-BK11</div>
+                    <div class="product-spec">Fe3O4 함량: 94% | 입자크기: 0.4μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8B4513 0%, #753A0F 100%);"></div>
+                    <div class="product-name">산화철 브라운</div>
+                    <div class="product-code">Code: IP-BR6</div>
+                    <div class="product-spec">혼합산화철 | 입자크기: 0.6μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFFACD 0%, #E5E1B8 100%);"></div>
+                    <div class="product-name">티타늄 화이트</div>
+                    <div class="product-code">Code: IP-W6</div>
+                    <div class="product-spec">TiO2 함량: 98% | 루타일형</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #708090 0%, #5F6F7A 100%);"></div>
+                    <div class="product-name">징크 화이트</div>
+                    <div class="product-code">Code: IP-W4</div>
+                    <div class="product-spec">ZnO 함량: 99% | 입자크기: 0.2μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #4682B4 0%, #3D719A 100%);"></div>
+                    <div class="product-name">코발트 블루</div>
+                    <div class="product-code">Code: IP-B28</div>
+                    <div class="product-spec">CoAl2O4 | 고순도 특급</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #5F9EA0 0%, #528588 100%);"></div>
+                    <div class="product-name">크롬 옥사이드 그린</div>
+                    <div class="product-code">Code: IP-G17</div>
+                    <div class="product-spec">Cr2O3 함량: 97% | 입자크기: 0.8μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #48D1CC 0%, #3EB8B3 100%);"></div>
+                    <div class="product-name">터키쉬 블루</div>
+                    <div class="product-code">Code: IP-B36</div>
+                    <div class="product-spec">혼합금속산화물 | 특수제작</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #CD853F 0%, #B37437 100%);"></div>
+                    <div class="product-name">시엔나 옐로우</div>
+                    <div class="product-code">Code: IP-Y119</div>
+                    <div class="product-spec">천연광물 기반 | 입자크기: 1.0μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #D2691E 0%, #B85B1A 100%);"></div>
+                    <div class="product-name">시엔나 번트</div>
+                    <div class="product-code">Code: IP-BR7</div>
+                    <div class="product-spec">소성 천연광물 | 입자크기: 1.2μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #F4A460 0%, #DA9356 100%);"></div>
+                    <div class="product-name">카드뮴 옐로우</div>
+                    <div class="product-code">Code: IP-Y37</div>
+                    <div class="product-spec">CdS | 고급 미술용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FA8072 0%, #E07368 100%);"></div>
+                    <div class="product-name">카드뮴 레드</div>
+                    <div class="product-code">Code: IP-R108</div>
+                    <div class="product-spec">CdSe 혼합 | 특급품</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF7F50 0%, #E57147 100%);"></div>
+                    <div class="product-name">카드뮴 오렌지</div>
+                    <div class="product-code">Code: IP-O20</div>
+                    <div class="product-spec">CdS-Se | 미술용 특급</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00FA9A 0%, #00E18A 100%);"></div>
+                    <div class="product-name">코발트 그린</div>
+                    <div class="product-code">Code: IP-G19</div>
+                    <div class="product-spec">Co-Zn 산화물 | 입자크기: 0.6μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #BA55D3 0%, #A14CBC 100%);"></div>
+                    <div class="product-name">망간 바이올렛</div>
+                    <div class="product-code">Code: IP-V16</div>
+                    <div class="product-spec">MnP 혼합 | 입자크기: 0.7μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #6495ED 0%, #5783D4 100%);"></div>
+                    <div class="product-name">울트라마린 블루</div>
+                    <div class="product-code">Code: IP-B29</div>
+                    <div class="product-spec">합성 라피스 라줄리 | 순도 99%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #778899 0%, #646F7F 100%);"></div>
+                    <div class="product-name">페인스 그레이</div>
+                    <div class="product-code">Code: IP-BK19</div>
+                    <div class="product-spec">혼합 안료 | 중성 회색</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #808000 0%, #6B6B00 100%);"></div>
+                    <div class="product-name">니켈 티타늄 옐로우</div>
+                    <div class="product-code">Code: IP-Y53</div>
+                    <div class="product-spec">Ni-Ti 산화물 | 특수 안료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #556B2F 0%, #475A27 100%);"></div>
+                    <div class="product-name">크롬 옥사이드 그린 다크</div>
+                    <div class="product-code">Code: IP-G17D</div>
+                    <div class="product-spec">Cr2O3 고함량 | 진녹색</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 천연 염료 섹션 -->
+        <section id="natural-dyes" class="section">
+            <div class="section-header">
+                <h2>천연 염료 (Natural Dyes)</h2>
+                <p class="section-description">식물 및 광물에서 추출한 친환경 천연 염료</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #E60012 0%, #CC000F 100%);"></div>
+                    <div class="product-name">코치닐 레드</div>
+                    <div class="product-code">Code: ND-R1</div>
+                    <div class="product-spec">곤충 추출 | 순도: 90% 카르민산</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8B0000 0%, #730000 100%);"></div>
+                    <div class="product-name">매더 레드</div>
+                    <div class="product-code">Code: ND-R2</div>
+                    <div class="product-spec">서양꼭두서니 뿌리 | 전통 염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 0%, #E5C100 100%);"></div>
+                    <div class="product-name">사프란 옐로우</div>
+                    <div class="product-code">Code: ND-Y1</div>
+                    <div class="product-spec">사프란 꽃 | 프리미엄 등급</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #B8860B 0%, #9E7309 100%);"></div>
+                    <div class="product-name">강황 옐로우</div>
+                    <div class="product-code">Code: ND-Y2</div>
+                    <div class="product-spec">강황 뿌리 | 커큐민 95%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #228B22 0%, #1C7A1C 100%);"></div>
+                    <div class="product-name">클로로필 그린</div>
+                    <div class="product-code">Code: ND-G1</div>
+                    <div class="product-spec">식물 잎 추출 | 엽록소 A+B</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #006400 0%, #005200 100%);"></div>
+                    <div class="product-name">스피룰리나 그린</div>
+                    <div class="product-code">Code: ND-G2</div>
+                    <div class="product-spec">미세조류 | 피코시아닌 함유</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00008B 0%, #000073 100%);"></div>
+                    <div class="product-name">인디고 블루</div>
+                    <div class="product-code">Code: ND-B1</div>
+                    <div class="product-spec">쪽풀 발효 | 전통 제법</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #191970 0%, #14145C 100%);"></div>
+                    <div class="product-name">우드 블루</div>
+                    <div class="product-code">Code: ND-B2</div>
+                    <div class="product-spec">대청 추출 | 인디고틴 80%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #4B0082 0%, #3D006B 100%);"></div>
+                    <div class="product-name">티리안 퍼플</div>
+                    <div class="product-code">Code: ND-V1</div>
+                    <div class="product-spec">고대 염료 재현 | 희귀품</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #D2691E 0%, #B85B1A 100%);"></div>
+                    <div class="product-name">헤나 브라운</div>
+                    <div class="product-code">Code: ND-BR1</div>
+                    <div class="product-spec">헤나 잎 | 로손 함량 2.5%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8B4513 0%, #753A0F 100%);"></div>
+                    <div class="product-name">커피 브라운</div>
+                    <div class="product-code">Code: ND-BR2</div>
+                    <div class="product-spec">커피 추출물 | 천연 염색용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #A0522D 0%, #8A4626 100%);"></div>
+                    <div class="product-name">카테추 브라운</div>
+                    <div class="product-code">Code: ND-BR3</div>
+                    <div class="product-spec">아카시아 추출 | 타닌 50%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #2F4F4F 0%, #273E3E 100%);"></div>
+                    <div class="product-name">참나무 블랙</div>
+                    <div class="product-code">Code: ND-BK1</div>
+                    <div class="product-spec">참나무 열매 | 철매염 조합</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #F08080 0%, #D87373 100%);"></div>
+                    <div class="product-name">소목 레드</div>
+                    <div class="product-code">Code: ND-R3</div>
+                    <div class="product-spec">소목나무 심재 | 전통 염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFA07A 0%, #E58F6D 100%);"></div>
+                    <div class="product-name">홍화 오렌지</div>
+                    <div class="product-code">Code: ND-O1</div>
+                    <div class="product-spec">홍화 꽃 | 카르타민 함유</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFEFD5 0%, #E5D7C0 100%);"></div>
+                    <div class="product-name">양파껍질 베이지</div>
+                    <div class="product-code">Code: ND-BG1</div>
+                    <div class="product-spec">양파 외피 | 퀘르세틴 함유</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #F0E68C 0%, #D8CF7D 100%);"></div>
+                    <div class="product-name">치자 옐로우</div>
+                    <div class="product-code">Code: ND-Y3</div>
+                    <div class="product-spec">치자 열매 | 크로신 90%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #98FB98 0%, #86E286 100%);"></div>
+                    <div class="product-name">쐐기풀 그린</div>
+                    <div class="product-code">Code: ND-G3</div>
+                    <div class="product-spec">쐐기풀 잎 | 천연 녹색</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #87CEEB 0%, #77B8D4 100%);"></div>
+                    <div class="product-name">블루베리 블루</div>
+                    <div class="product-code">Code: ND-B3</div>
+                    <div class="product-spec">블루베리 추출 | 안토시아닌</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #DDA0DD 0%, #C48FC4 100%);"></div>
+                    <div class="product-name">자초 퍼플</div>
+                    <div class="product-code">Code: ND-V2</div>
+                    <div class="product-spec">자초 뿌리 | 시코닌 함유</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 합성 염료 섹션 -->
+        <section id="synthetic-dyes" class="section">
+            <div class="section-header">
+                <h2>합성 염료 (Synthetic Dyes)</h2>
+                <p class="section-description">산업용 고성능 합성 염료 및 착색제</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);"></div>
+                    <div class="product-name">다이렉트 레드 81</div>
+                    <div class="product-code">Code: SD-DR81</div>
+                    <div class="product-spec">순도: 95% | 직접염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #DC143C 0%, #B01030 100%);"></div>
+                    <div class="product-name">리액티브 레드 195</div>
+                    <div class="product-code">Code: SD-RR195</div>
+                    <div class="product-spec">순도: 98% | 반응성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF6347 0%, #E55840 100%);"></div>
+                    <div class="product-name">애시드 오렌지 7</div>
+                    <div class="product-code">Code: SD-AO7</div>
+                    <div class="product-spec">순도: 96% | 산성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 0%, #E5C100 100%);"></div>
+                    <div class="product-name">베이직 옐로우 2</div>
+                    <div class="product-code">Code: SD-BY2</div>
+                    <div class="product-spec">순도: 97% | 염기성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFFF00 0%, #E5E500 100%);"></div>
+                    <div class="product-name">디스퍼스 옐로우 3</div>
+                    <div class="product-code">Code: SD-DY3</div>
+                    <div class="product-spec">순도: 99% | 분산염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00FF00 0%, #00E500 100%);"></div>
+                    <div class="product-name">다이렉트 그린 26</div>
+                    <div class="product-code">Code: SD-DG26</div>
+                    <div class="product-spec">순도: 94% | 직접염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #32CD32 0%, #2BB02B 100%);"></div>
+                    <div class="product-name">리액티브 그린 19</div>
+                    <div class="product-code">Code: SD-RG19</div>
+                    <div class="product-spec">순도: 97% | 반응성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00FFFF 0%, #00E5E5 100%);"></div>
+                    <div class="product-name">애시드 블루 9</div>
+                    <div class="product-code">Code: SD-AB9</div>
+                    <div class="product-spec">순도: 98% | 브릴리언트 블루</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #0000FF 0%, #0000E5 100%);"></div>
+                    <div class="product-name">베이직 블루 41</div>
+                    <div class="product-code">Code: SD-BB41</div>
+                    <div class="product-spec">순도: 96% | 염기성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #4169E1 0%, #395BC9 100%);"></div>
+                    <div class="product-name">디스퍼스 블루 56</div>
+                    <div class="product-code">Code: SD-DB56</div>
+                    <div class="product-spec">순도: 99% | 폴리에스터용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8A2BE2 0%, #7524C4 100%);"></div>
+                    <div class="product-name">애시드 바이올렛 17</div>
+                    <div class="product-code">Code: SD-AV17</div>
+                    <div class="product-spec">순도: 95% | 산성염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #9400D3 0%, #7D00B3 100%);"></div>
+                    <div class="product-name">베이직 바이올렛 3</div>
+                    <div class="product-code">Code: SD-BV3</div>
+                    <div class="product-spec">순도: 97% | 크리스탈 바이올렛</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF1493 0%, #E5127F 100%);"></div>
+                    <div class="product-name">리액티브 레드 120</div>
+                    <div class="product-code">Code: SD-RR120</div>
+                    <div class="product-spec">순도: 98% | 고착색성</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #8B0000 0%, #730000 100%);"></div>
+                    <div class="product-name">디스퍼스 레드 60</div>
+                    <div class="product-code">Code: SD-DR60</div>
+                    <div class="product-spec">순도: 99% | 내광성 우수</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FF8C00 0%, #E57D00 100%);"></div>
+                    <div class="product-name">솔벤트 오렌지 63</div>
+                    <div class="product-code">Code: SD-SO63</div>
+                    <div class="product-spec">순도: 96% | 용제염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFA500 0%, #E59400 100%);"></div>
+                    <div class="product-name">다이렉트 오렌지 102</div>
+                    <div class="product-code">Code: SD-DO102</div>
+                    <div class="product-spec">순도: 94% | 직접염료</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #ADFF2F 0%, #9AE52A 100%);"></div>
+                    <div class="product-name">애시드 그린 25</div>
+                    <div class="product-code">Code: SD-AG25</div>
+                    <div class="product-spec">순도: 97% | 라이시민 그린</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00CED1 0%, #00B5B8 100%);"></div>
+                    <div class="product-name">리액티브 블루 21</div>
+                    <div class="product-code">Code: SD-RB21</div>
+                    <div class="product-spec">순도: 98% | 터키쉬 블루</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #000000 0%, #1A1A1A 100%);"></div>
+                    <div class="product-name">애시드 블랙 1</div>
+                    <div class="product-code">Code: SD-ABK1</div>
+                    <div class="product-spec">순도: 95% | 나프톨 블랙</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #2F4F4F 0%, #273E3E 100%);"></div>
+                    <div class="product-name">솔벤트 블랙 5</div>
+                    <div class="product-code">Code: SD-SBK5</div>
+                    <div class="product-spec">순도: 99% | 고농축</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 특수 원료 섹션 -->
+        <section id="specialty-materials" class="section">
+            <div class="section-header">
+                <h2>특수 원료 (Specialty Materials)</h2>
+                <p class="section-description">특수 효과 및 기능성 안료와 첨가제</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 45%, #C0C0C0 55%, #FFD700 100%);"></div>
+                    <div class="product-name">펄 화이트</div>
+                    <div class="product-code">Code: SM-PW1</div>
+                    <div class="product-spec">운모 티타늄 | 입자: 10-60μm</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%);"></div>
+                    <div class="product-name">골드 메탈릭</div>
+                    <div class="product-code">Code: SM-GM1</div>
+                    <div class="product-spec">브론즈 파우더 | 순도: 99%</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #C0C0C0 0%, #E8E8E8 50%, #C0C0C0 100%);"></div>
+                    <div class="product-name">실버 메탈릭</div>
+                    <div class="product-code">Code: SM-SM1</div>
+                    <div class="product-spec">알루미늄 파우더 | 고광택</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #B87333 0%, #CD7F32 50%, #B87333 100%);"></div>
+                    <div class="product-name">코퍼 메탈릭</div>
+                    <div class="product-code">Code: SM-CM1</div>
+                    <div class="product-spec">구리 파우더 | 적동색</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: repeating-linear-gradient(45deg, #FF0000 0%, #00FF00 25%, #0000FF 50%, #FF0000 100%);"></div>
+                    <div class="product-name">홀로그래픽 레인보우</div>
+                    <div class="product-code">Code: SM-HR1</div>
+                    <div class="product-spec">간섭 안료 | 다색 효과</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #00FFFF 0%, #FF00FF 50%, #00FFFF 100%);"></div>
+                    <div class="product-name">크로매틱 시프트 블루-핑크</div>
+                    <div class="product-code">Code: SM-CS1</div>
+                    <div class="product-spec">각도변색 안료 | 특수효과</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFD700 0%, #32CD32 50%, #FFD700 100%);"></div>
+                    <div class="product-name">크로매틱 시프트 골드-그린</div>
+                    <div class="product-code">Code: SM-CS2</div>
+                    <div class="product-spec">각도변색 안료 | 프리미엄</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #FFFFFF 0%, #E0E0E0 100%);"></div>
+                    <div class="product-name">루미네센트 화이트</div>
+                    <div class="product-code">Code: SM-LW1</div>
+                    <div class="product-spec">축광 안료 | 12시간 발광</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #00FF00 0%, #00CC00 100%);"></div>
+                    <div class="product-name">루미네센트 그린</div>
+                    <div class="product-code">Code: SM-LG1</div>
+                    <div class="product-spec">축광 안료 | 강력발광</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #00FFFF 0%, #00CCCC 100%);"></div>
+                    <div class="product-name">루미네센트 블루</div>
+                    <div class="product-code">Code: SM-LB1</div>
+                    <div class="product-spec">축광 안료 | 수중용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #FF00FF 0%, #FF1493 50%, #FF00FF 100%);"></div>
+                    <div class="product-name">플루오레센트 핑크</div>
+                    <div class="product-code">Code: SM-FP1</div>
+                    <div class="product-spec">형광 안료 | UV 반응</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #FFFF00 0%, #FFD700 50%, #FFFF00 100%);"></div>
+                    <div class="product-name">플루오레센트 옐로우</div>
+                    <div class="product-code">Code: SM-FY1</div>
+                    <div class="product-spec">형광 안료 | 고휘도</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #00FF00 0%, #32CD32 50%, #00FF00 100%);"></div>
+                    <div class="product-name">플루오레센트 그린</div>
+                    <div class="product-code">Code: SM-FG1</div>
+                    <div class="product-spec">형광 안료 | 안전표지용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: radial-gradient(circle, #FF4500 0%, #FF6347 50%, #FF4500 100%);"></div>
+                    <div class="product-name">플루오레센트 오렌지</div>
+                    <div class="product-code">Code: SM-FO1</div>
+                    <div class="product-spec">형광 안료 | 경고용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(to right, transparent 0%, #FFFFFF 50%, transparent 100%);"></div>
+                    <div class="product-name">UV 투명 안료</div>
+                    <div class="product-code">Code: SM-UV1</div>
+                    <div class="product-spec">자외선 검출용 | 보안용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFE4E1 0%, #FFF0F5 100%);"></div>
+                    <div class="product-name">열변색 핑크-화이트</div>
+                    <div class="product-code">Code: SM-TC1</div>
+                    <div class="product-spec">변색온도: 31°C | 가역반응</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #87CEEB 0%, #F0F8FF 100%);"></div>
+                    <div class="product-name">열변색 블루-화이트</div>
+                    <div class="product-code">Code: SM-TC2</div>
+                    <div class="product-spec">변색온도: 45°C | 산업용</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #FFFFFF 0%, #000080 100%);"></div>
+                    <div class="product-name">광변색 그레이</div>
+                    <div class="product-code">Code: SM-PC1</div>
+                    <div class="product-spec">UV 반응형 | 자동 조광</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: repeating-linear-gradient(90deg, #FFFFFF 0px, #FFFFFF 2px, #C0C0C0 2px, #C0C0C0 4px);"></div>
+                    <div class="product-name">마이크로 펄 화이트</div>
+                    <div class="product-code">Code: SM-MP1</div>
+                    <div class="product-spec">입자: 5-25μm | 실크효과</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-color" style="background: linear-gradient(135deg, #000000 20%, #FFD700 40%, #000000 60%, #FFD700 80%, #000000 100%);"></div>
+                    <div class="product-name">글리터 골드</div>
+                    <div class="product-code">Code: SM-GL1</div>
+                    <div class="product-spec">PET 글리터 | 육각형 300μm</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <div class="contact-item">
+                <h3>📍 본사 주소</h3>
+                <p>
+                    서울특별시 강남구 테헤란로 123<br>
+                    ColorChem 빌딩 5층<br>
+                    우편번호: 06234
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 연락처</h3>
+                <p>
+                    대표전화: 02-1234-5678<br>
+                    영업팀: 02-1234-5679<br>
+                    기술지원: 02-1234-5680<br>
+                    팩스: 02-1234-5681
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>✉️ 이메일</h3>
+                <p>
+                    일반문의: info@colorchem.co.kr<br>
+                    영업문의: sales@colorchem.co.kr<br>
+                    기술문의: tech@colorchem.co.kr<br>
+                    구매문의: purchase@colorchem.co.kr
+                </p>
+            </div>
+            <div class="contact-item">
+                <h3>🕐 영업시간</h3>
+                <p>
+                    평일: 09:00 - 18:00<br>
+                    점심시간: 12:00 - 13:00<br>
+                    토요일: 09:00 - 13:00<br>
+                    일요일 및 공휴일 휴무
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ColorChem Materials Co., Ltd. All rights reserved.</p>
+        <p>물감 원료 전문 공급업체 | 고품질 안료 및 염료 제조</p>
+    </footer>
+
+    <script>
+        // 부드러운 스크롤 효과
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 스크롤 시 네비게이션 하이라이트
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-content a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.borderBottomColor = 'transparent';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.borderBottomColor = '#2a5298';
+                }
+            });
+        });
+    </script>
+</body>
+                                                                   </html>
